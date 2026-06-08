@@ -1,0 +1,18 @@
+Pitanje 1 - odgovor:
+Razlika u performansama proizlazi iz načina na koji su obje strukture podataka implementirane i kako rade u kontekstu memorije. Kada se radi o nizu(array) podaci koji
+se spremaju u memoriji se nalaze u neprekinutnom dijelu memorije. Odnosno sav prostor u memoriji koji je zauzet je u komadu i nije fragmentiran na raznima mjestima u memoriji. 
+S druge strane kod povezanih popisa(linked list) svaki element liste uz podatkovni dio ima i referencu na adresu idućeg elementa i u slučaju dvostruko povezane liste,
+referencu na adresu prethodnog elementa. Ova struktura ne garantira da će elementi u memoriji biti spremljeni bez prekida to jest razmaka kao i kod niza.
+Razlike u performansama na pravom sklopovlju proizlaze iz načina na koji sklopovlje radi, kada CPU dohvaća prvi element niza iz RAM-a posrednik u tom procesu je cache
+memorija koja neće dohvatiti samo jedan navedeni element nego onoliko elemenata koliko cache linija obuhvaća, uglavnom je riječ o 64 bajta. S obzirom da su elemeni niza
+spremljeni jedan za drugim u memoriji cache ce kod rada s nizovima često obuhvatiti nekoliko elemenata, s druge strane kod rada s povezanim popisima to će značajno rjeđe
+biti slučaj s obzirom da su elementi raštrkani u memoriji. To je ujedno i razlog zašto su oscilacije u brzini raspon, ponekad će cache i za povezane popise uhvatiti nekoliko elemenata, ali puno rijeđe.
+
+Pitanje 2 - odgovor: 
+
+Glavni razlog zbog kojeg program prekida i rezultira segmentation fault-om je stack overflow odnosno premašivanje stack memorije koja je ograničena.
+Okolnosti situacije nalažu kako je veliki dio RAM memorije ostao slobodan i nakon nasilnog prekida programa od strane sustava, ali RAM memorija nije izvor problema nego stack.
+Ovakav oblik prekida često je slučaj u kontekstu rekurzije i iako sama rekurzija očito nije problem te ima dobro definirane uvjete prekida rekurzije s obzirom da problem nije
+postojao u kontkstu lokalnog i jednostavnijeg datotečnog sustava. Ali u kontekstu produkcijskog servera koji ima veliki i složeni datotečni sustav sa velikom dubinom i kompleksnosti
+sustava puno je lakše dosegnuti veliki broj poziva rekurzije, a s obzirom da svaki poziv stvara novi segment na stack-u puno je lakše premašiti ograničenje koje stack ima što automatski
+dovodi do prekida programa i segmentation faulta sa stack overflow problemom u pozadini.
